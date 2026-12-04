@@ -5,6 +5,7 @@ import { cumbrecita, t } from '../../i18n/translations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
+import { nearbyAttractions, attractionLocality } from '../../data/nearby';
 
 export function getStaticPaths() {
   return LANGUAGES.map((lang) => ({ params: { lang } }));
@@ -13,7 +14,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const _ = (s: any) => t(s, lang);
 const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=La%20Cumbrecita%2C%20C%C3%B3rdoba%2C%20Argentina';
-const nearby = [["capilla","La Capilla"],["cascada","La Cascada"],["bosque-abedules","Bosquecito de Abedules"],["fuente","La Fuente"],["plaza-pioneros","Plaza de los Pioneros"],["puente-ingreso","Puente de Ingreso"]];
+const destinations = ['La Cumbrecita', 'Los Reartes', 'Villa General Belgrano', 'Santa Rosa de Calamuchita'];
 const details = {
   es: ['Lugares cerca de La Olla', 'Información y atención al visitante', 'Oficina de Turismo de La Cumbrecita', 'Consultar opiniones en Google Maps', 'La Cumbrecita, Valle de Calamuchita, Córdoba, Argentina. Para comenzar el paseo, buscá el puente de ingreso al pueblo peatonal.'],
   en: ['Places near La Olla', 'Visitor information', 'La Cumbrecita Tourism Office', 'Read reviews on Google Maps', 'La Cumbrecita, Calamuchita Valley, Córdoba, Argentina. Start your walk at the bridge into the pedestrian village.'],
@@ -105,9 +106,15 @@ const sectionIds = ['que-hacer', 'llegar', 'estacionar', 'mapa', 'clima', 'itine
   <section id="nearby" class="bg-[color:var(--color-cream)] py-20">
     <div class="max-w-5xl mx-auto px-6">
       <h2 class="font-display text-4xl">{details[0]}</h2>
-      <ul class="mt-8 grid md:grid-cols-2 gap-4">
-        {nearby.map(([slug, name]) => <li><a class="underline" href={`/${lang}/nearby/${slug}/`}>{name}</a></li>)}
-      </ul>
+      {destinations.map((destination) => (
+        <div class="mt-8">
+          <h3 class="font-display text-2xl">{destination}</h3>
+          <ul class="mt-4 grid md:grid-cols-2 gap-4">
+            {nearbyAttractions.filter((attraction) => attractionLocality(attraction) === destination)
+              .map(([slug, name]) => <li><a class="underline" href={`/${lang}/nearby/${slug}/`}>{name}</a></li>)}
+          </ul>
+        </div>
+      ))}
       <a href={gmapsUrl} class="mt-8 inline-block underline">{details[3]} →</a>
     </div>
   </section>

@@ -3,186 +3,38 @@ import { LANGUAGES } from '../../../i18n/utils';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Nav from '../../../components/Nav.astro';
 import Footer from '../../../components/Footer.astro';
+import { nearbyAttractions, attractionLocality } from '../../../data/nearby';
 
 export function getStaticPaths() {
-const places = [
-  [
-    "capilla",
-    "La Capilla",
-    "rincon-capilla",
-    [
-      "La capilla de 1967",
-      "The 1967 chapel",
-      "La cappella del 1967",
-      "1967 年小礼拜堂"
-    ],
-    [
-      [
-        "Helmut Cabjolsky diseñó este edificio para recibir a visitantes de todos los credos. La piedra y la madera de la zona forman parte del carácter de la capilla.",
-        "Helmut Cabjolsky designed this building to welcome people of all faiths. Local stone and timber give the chapel its character.",
-        "Helmut Cabjolsky progettò questo edificio per accogliere persone di ogni fede. Pietra e legno locali danno carattere alla cappella.",
-        "赫尔穆特·卡布约尔斯基设计这座建筑，欢迎不同信仰的访客。礼拜堂的特色在于使用了当地石材和木材。"
-      ],
-      [
-        "Subí por el sendero del casco histórico y las escaleras de piedra. Al llegar, mirá cómo el tejado se recorta entre los pinos. Si hay una ceremonia, recorré el exterior en silencio.",
-        "Take the historic village trail and its stone steps. From outside, look for the roofline framed by the pines. If a service is underway, keep your visit to the grounds quiet.",
-        "Segui il percorso del centro storico e sali i gradini di pietra. Dall’esterno osserva il profilo del tetto tra i pini. Durante una funzione visita l’esterno in silenzio.",
-        "沿历史村落步道走过石阶。到达后，从外面观察松树之间的屋顶轮廓。遇上仪式时，安静地游览外部。"
-      ]
-    ]
-  ],
-  [
-    "cascada",
-    "La Cascada",
-    "rincon-cascada",
-    [
-      "El salto del arroyo Almbach",
-      "The waterfall on Almbach Creek",
-      "La cascata del torrente Almbach",
-      "阿尔姆巴赫溪瀑布"
-    ],
-    [
-      [
-        "El Almbach cae 14 metros en una quebrada. La vista desde el sendero deja apreciar el salto, la pared de roca y la poza al pie de la caída.",
-        "Almbach Creek drops 14 metres into a ravine. The trail gives you a view of the falls, the rock face and the pool below.",
-        "Il torrente Almbach compie un salto di 14 metri in una gola. Dal sentiero si vedono la cascata, la parete rocciosa e la pozza sottostante.",
-        "阿尔姆巴赫溪从峡谷岩壁落下 14 米。站在步道上，可以同时看到瀑布、岩壁和下方的水潭。"
-      ],
-      [
-        "Desde el inicio del sendero de La Cascada, la subida lleva unos 15 minutos según Turismo de La Cumbrecita. Usá calzado con agarre y tomá las fotos desde el camino, lejos de las piedras mojadas.",
-        "La Cumbrecita Tourism puts the uphill walk from the waterfall trailhead at about 15 minutes. Wear shoes with grip and take your photos from the path, away from wet rocks.",
-        "Secondo l’ufficio turistico locale, la salita dall’inizio del sentiero dura circa 15 minuti. Usa scarpe con buona aderenza e fotografa dal percorso, lontano dalle rocce bagnate.",
-        "当地旅游办公室给出的步道口上坡时间约为 15 分钟。穿防滑鞋，在步道上取景，避开湿滑岩石。"
-      ]
-    ]
-  ],
-  [
-    "bosque-abedules",
-    "Bosquecito de Abedules",
-    "rincon-abedules",
-    [
-      "Un paseo entre abedules",
-      "A walk among birches",
-      "Una passeggiata tra le betulle",
-      "白桦林散步"
-    ],
-    [
-      [
-        "Buscá los troncos claros de los abedules. La corteza destaca contra la sombra del bosque y en otoño el follaje se convierte en el punto de atención.",
-        "Look for the pale birch trunks. The bark stands out against the shaded woodland, and in autumn the leaves take centre stage.",
-        "Cerca i tronchi chiari delle betulle. La corteccia spicca nel bosco in ombra e in autunno l’attenzione va alle foglie.",
-        "找一找白桦树浅色的树干。树皮在林荫下格外显眼，到了秋天，树叶又成了主要看点。"
-      ],
-      [
-        "Elegí este rincón para una pausa a pie. Para una foto con profundidad, encuadrá varios troncos desde el sendero y dejá libre el paso al resto de visitantes.",
-        "Make this grove a stop on your walk. For depth in your photo, frame several trunks from the trail and leave room for other visitors to pass.",
-        "Fermati nel boschetto durante la passeggiata. Per dare profondità alla foto, inquadra più tronchi dal sentiero e lascia libero il passaggio.",
-        "把白桦林当作徒步途中的休息点。站在步道上把几层树干纳入画面，更有纵深，并给其他游客留出通行空间。"
-      ]
-    ]
-  ],
-  [
-    "fuente",
-    "La Fuente",
-    "rincon-fuente",
-    [
-      "La fuente y la campana de los Cabjolsky",
-      "The Cabjolsky fountain and bell",
-      "La fontana e la campana dei Cabjolsky",
-      "卡布约尔斯基家族的泉台与钟"
-    ],
-    [
-      [
-        "Helmut Cabjolsky construyó la fuente de madera coronada por una campana como regalo a su padre, fundador de La Cumbrecita.",
-        "Helmut Cabjolsky built the wooden fountain and its bell as a gift to his father, the founder of La Cumbrecita.",
-        "Helmut Cabjolsky costruì la fontana di legno sormontata da una campana come dono per il padre, fondatore di La Cumbrecita.",
-        "赫尔穆特·卡布约尔斯基制作了这座带钟的木制泉台，送给创立 La Cumbrecita 的父亲。"
-      ],
-      [
-        "Incluí el Paseo de la Fuente en el circuito histórico a pie. Mirá primero la silueta de la campana y la estructura de madera. Después seguí hacia las escaleras de piedra si vas a la capilla.",
-        "Include Paseo de la Fuente on your historic village walk. Take in the outline of the bell and the timber structure, then continue to the stone steps if you are heading to the chapel.",
-        "Inserisci il Paseo de la Fuente nell’itinerario storico a piedi. Osserva il profilo della campana e la struttura lignea, poi prosegui verso i gradini di pietra per raggiungere la cappella.",
-        "沿历史步行环线经过泉台步道。先看钟的轮廓和木结构，要去礼拜堂的话，再沿石阶继续。"
-      ]
-    ]
-  ],
-  [
-    "plaza-pioneros",
-    "Plaza de los Pioneros",
-    "rincon-pioneros",
-    [
-      "La memoria de los primeros pobladores",
-      "Remembering the first settlers",
-      "In memoria dei primi abitanti",
-      "纪念最早的定居者"
-    ],
-    [
-      [
-        "La plaza recuerda a quienes abrieron el acceso a La Cumbrecita y comenzaron a forestar el poblado. Es un punto para entender cómo se formó el entorno actual.",
-        "The square honours the people who opened the road to La Cumbrecita and began planting its woodland. It offers a starting point for understanding how the village landscape took shape.",
-        "La piazza ricorda chi aprì la via di accesso a La Cumbrecita e iniziò a piantare alberi. È un punto di partenza per capire come si è formato il paesaggio del paese.",
-        "广场纪念打开进村道路、着手植树造林的早期定居者。这里也是了解今天村落景观如何形成的起点。"
-      ],
-      [
-        "Hacé la parada durante el paseo por el pueblo peatonal. Dedicá unos minutos a mirar la plaza y su arbolado antes de seguir hacia el circuito histórico.",
-        "Stop here on your walk through the pedestrian village. Spend a few minutes looking at the square and its trees before continuing to the historic circuit.",
-        "Fermati durante la passeggiata nel paese pedonale. Dedica qualche minuto alla piazza e ai suoi alberi prima di proseguire verso il circuito storico.",
-        "走访步行村时，可以在这里停留几分钟，看看广场和周围的树林，再继续走历史环线。"
-      ]
-    ]
-  ],
-  [
-    "puente-ingreso",
-    "Puente de Ingreso",
-    "rincon-puente",
-    [
-      "La entrada al pueblo peatonal",
-      "The entrance to the pedestrian village",
-      "L’ingresso al paese pedonale",
-      "步行村入口木桥"
-    ],
-    [
-      [
-        "Este puente de madera marca el acceso a La Cumbrecita. Fue el primero de varios puentes construidos por Helmut Cabjolsky en el pueblo.",
-        "This wooden bridge marks the entrance to La Cumbrecita. It was the first of several village bridges built by Helmut Cabjolsky.",
-        "Questo ponte di legno segna l’ingresso a La Cumbrecita. Fu il primo dei ponti costruiti in paese da Helmut Cabjolsky.",
-        "这座木桥标志着 La Cumbrecita 的入口，是赫尔穆特·卡布约尔斯基在村中建造的多座桥梁中的第一座。"
-      ],
-      [
-        "Dejá el auto en el estacionamiento de ingreso y cruzá a pie hacia el centro. Para fotografiar la estructura, elegí un punto de paso amplio y evitá detenerte en el centro del puente.",
-        "Leave your car at the entrance car park and cross on foot into the village. Photograph the structure from a wider spot where you can stand without blocking the crossing.",
-        "Lascia l’auto al parcheggio d’ingresso e attraversa a piedi verso il paese. Fotografa la struttura da uno spazio ampio, senza bloccare il passaggio.",
-        "把车停在入口停车场，步行过桥进村。拍桥体时找一处宽敞的位置，给过桥的游客留出通道。"
-      ]
-    ]
-  ]
-] as const;
 
   return LANGUAGES.flatMap((lang) =>
-    places.map((place) => ({ params: { lang, slug: place[0] }, props: { place, places } })),
+    nearbyAttractions.map((place) => ({ params: { lang, slug: place[0] }, props: { place } })),
   );
 }
 
 const { lang } = Astro.params;
-const { place, places } = Astro.props;
-const [slug, name, photo, headings, [background, walk]] = place;
+const { place } = Astro.props;
+const [slug, name, photo, headings, [background, walk], location] = place;
+const locality = attractionLocality(place);
+const tourismOffice = location?.[2] ?? 'https://www.lacumbrecita.gob.ar/';
+const placeName = `${name}, ${locality}`;
 const localeIndex = { es: 0, en: 1, it: 2, zh: 3 }[lang];
 const labels = {
-  es: ['Cómo visitar', 'Información local', 'Oficina de Turismo de La Cumbrecita', 'Opiniones en Google Maps', 'Fuente y foto', 'Más lugares cerca de La Olla'],
-  en: ['How to visit', 'Local information', 'La Cumbrecita Tourism Office', 'Reviews on Google Maps', 'Source and photo', 'More places near La Olla'],
-  it: ['Come visitare', 'Informazioni locali', 'Ufficio del turismo di La Cumbrecita', 'Recensioni su Google Maps', 'Fonte e foto', 'Altri luoghi vicino a La Olla'],
-  zh: ['游览路线', '当地游览咨询', 'La Cumbrecita 旅游办公室', '在 Google 地图查看评价', '资料及照片来源', 'La Olla 周边景点'],
+  es: ['Cómo visitar', 'Información local', 'Oficina de Turismo', 'Opiniones en Google Maps', 'Fuente y foto', 'Más lugares cerca de La Olla'],
+  en: ['How to visit', 'Local information', 'Tourism Office', 'Reviews on Google Maps', 'Source and photo', 'More places near La Olla'],
+  it: ['Come visitare', 'Informazioni locali', 'Ufficio del turismo', 'Recensioni su Google Maps', 'Fonte e foto', 'Altri luoghi vicino a La Olla'],
+  zh: ['游览路线', '当地游览咨询', '旅游办公室', '在 Google 地图查看评价', '资料及照片来源', 'La Olla 周边景点'],
 }[lang];
-const source = `https://www.lacumbrecita.gob.ar/${slug}.html`;
-const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ', La Cumbrecita, Córdoba, Argentina')}`;
-const photoUrl = `https://www.lacumbrecita.gob.ar/images/btn/${photo}.jpg`;
+const source = location?.[1] ?? `https://www.lacumbrecita.gob.ar/${slug}.html`;
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeName + ', Córdoba, Argentina')}`;
+const photoUrl = photo.startsWith('https://') ? photo : `https://www.lacumbrecita.gob.ar/images/btn/${photo}.jpg`;
 ---
-<BaseLayout lang={lang} title={`${name} · ${headings[localeIndex]} | La Cumbrecita`} description={background[localeIndex]}>
+<BaseLayout lang={lang} title={`${name} · ${headings[localeIndex]} | ${locality}`} description={background[localeIndex]}>
   <Nav lang={lang} />
   <main>
     <section class="bg-[color:var(--color-ink)] text-[color:var(--color-cream)] pt-28 pb-16">
       <div class="max-w-5xl mx-auto px-6">
-        <p class="text-sm">La Cumbrecita · Córdoba · Argentina</p>
+        <p class="text-sm">{locality} · Córdoba · Argentina</p>
         <h1 class="font-display text-5xl md:text-7xl mt-4">{name}</h1>
         <p class="text-xl mt-4">{headings[localeIndex]}</p>
         <a href={map} class="inline-block mt-5 underline">Google Maps →</a>
@@ -193,11 +45,11 @@ const photoUrl = `https://www.lacumbrecita.gob.ar/images/btn/${photo}.jpg`;
         <div>
           <h2 class="font-display text-3xl">{headings[localeIndex]}</h2>
           <p class="mt-4 leading-relaxed">{background[localeIndex]}</p>
-          <p class="mt-5 text-sm">{labels[1]} · <a href="https://www.lacumbrecita.gob.ar/" class="underline">{labels[2]}</a></p>
+          <p class="mt-5 text-sm">{labels[1]} · <a href={tourismOffice} class="underline">{labels[2]} · {locality}</a></p>
         </div>
         <figure>
-          <img src={photoUrl} alt={name + ', La Cumbrecita'} class="w-full rounded-3xl" decoding="async" />
-          <figcaption class="mt-2 text-sm"><a href={source} class="underline">{labels[4]} · La Cumbrecita</a></figcaption>
+          <img src={photoUrl} alt={placeName} class="w-full rounded-3xl" decoding="async" />
+          <figcaption class="mt-2 text-sm"><a href={source} class="underline">{labels[4]}</a></figcaption>
         </figure>
       </div>
     </section>
@@ -208,7 +60,7 @@ const photoUrl = `https://www.lacumbrecita.gob.ar/images/btn/${photo}.jpg`;
       <a href={map} class="inline-block mt-4 underline">{name} · Google Maps →</a>
       <h2 class="font-display text-3xl mt-10">{labels[5]}</h2>
       <ul class="mt-4 space-y-2">
-        {places.filter(([other]) => other !== slug).map(([other, otherName]) => <li><a href={`/${lang}/nearby/${other}/`} class="underline">{otherName}</a></li>)}
+        {nearbyAttractions.filter(([other]) => other !== slug).map(([other, otherName]) => <li><a href={`/${lang}/nearby/${other}/`} class="underline">{otherName}</a></li>)}
         <li><a href={`/${lang}/la-cumbrecita/`} class="underline">La Cumbrecita</a></li>
       </ul>
     </section>
