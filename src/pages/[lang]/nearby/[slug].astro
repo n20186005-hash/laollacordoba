@@ -14,7 +14,7 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 const { place } = Astro.props;
-const [slug, name, photo, headings, [background, walk], location] = place;
+const [slug, name, photo, headings, [background, walk], location, photoCredit] = place;
 const locality = attractionLocality(place);
 const tourismOffice = location?.[2] ?? 'https://www.lacumbrecita.gob.ar/';
 const placeName = `${name}, ${locality}`;
@@ -49,7 +49,7 @@ const photoUrl = photo.startsWith('https://') ? photo : `https://www.lacumbrecit
         </div>
         <figure>
           <img src={photoUrl} alt={placeName} class="w-full rounded-3xl" decoding="async" />
-          <figcaption class="mt-2 text-sm"><a href={source} class="underline">{labels[4]}</a></figcaption>
+          <figcaption class="mt-2 text-sm"><a href={source} class="underline">{labels[4]}</a>{photoCredit && <> · <a href={photoCredit[1]} class="underline">{photoCredit[0]}</a></>}</figcaption>
         </figure>
       </div>
     </section>
