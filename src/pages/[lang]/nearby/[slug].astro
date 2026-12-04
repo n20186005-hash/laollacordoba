@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Nav from '../../../components/Nav.astro';
 import Footer from '../../../components/Footer.astro';
 
+export function getStaticPaths() {
 const places = [
   [
     "capilla",
@@ -157,14 +158,13 @@ const places = [
   ]
 ] as const;
 
-export function getStaticPaths() {
   return LANGUAGES.flatMap((lang) =>
-    places.map((place) => ({ params: { lang, slug: place[0] }, props: { place } })),
+    places.map((place) => ({ params: { lang, slug: place[0] }, props: { place, places } })),
   );
 }
 
 const { lang } = Astro.params;
-const { place } = Astro.props;
+const { place, places } = Astro.props;
 const [slug, name, photo, headings, [background, walk]] = place;
 const localeIndex = { es: 0, en: 1, it: 2, zh: 3 }[lang];
 const labels = {
@@ -213,5 +213,5 @@ const photoUrl = `https://www.lacumbrecita.gob.ar/images/btn/${photo}.jpg`;
       </ul>
     </section>
   </main>
-  <Footer lang={lang} />
+  <Footer lang={lang} destination={{ name, map }} />
 </BaseLayout>
