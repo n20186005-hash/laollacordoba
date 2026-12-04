@@ -1,10 +1,11 @@
 ---
-import { LANGUAGES } from '../../../i18n/utils';
+import { LANGUAGES, type Lang } from '../../../i18n/utils';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Nav from '../../../components/Nav.astro';
 import Footer from '../../../components/Footer.astro';
 import { visitDetails } from '../../../data/nearby-visit';
-import { guide, destinations, management } from '../../../i18n/nearby-guide';
+import { planning, visitTerms, routeFacts, factLabel, routeStepOverrides, localizedLandmarks } from '../../../data/nearby-planning';
+import { guide, destinations, management, planningCopy } from '../../../i18n/nearby-guide';
 import { nearbyAttractions, attractionLocality } from '../../../data/nearby';
 
 export function getStaticPaths() {
@@ -14,7 +15,7 @@ export function getStaticPaths() {
   );
 }
 
-const { lang } = Astro.params;
+const lang = Astro.params.lang as Lang;
 const { place } = Astro.props;
 const [slug, name, photo, headings, [background, walk], location, photoCredit] = place;
 const locality = attractionLocality(place);
@@ -24,6 +25,21 @@ const localeIndex = { es: 0, en: 1, it: 2, zh: 3 }[lang];
 const copy = guide[lang];
 const destination = destinations[locality as keyof typeof destinations];
 const detail = visitDetails[slug];
+const plan = planningCopy[lang];
+const [kind, originalLandmark] = planning[slug];
+const landmark = lang === 'es' ? originalLandmark : localizedLandmarks[slug]?.[localeIndex - 1] ?? originalLandmark;
+const typeIndex = ['trail', 'river', 'street', 'chapel', 'exterior', 'tower', 'reserve', 'shop'].indexOf(kind);
+const destinationIndex = Object.keys(destinations).indexOf(locality);
+const terms = visitTerms[slug];
+const access = terms?.hours?.[localeIndex] ?? (
+  kind === 'chapel' || kind === 'shop' || kind === 'tower' || kind === 'reserve' ? plan.contact :
+  kind === 'exterior' ? plan.outside : kind === 'river' ? plan.river : plan.day
+);
+const fee = terms?.fee?.[localeIndex] ?? (locality === 'La Cumbrecita' ? plan.villageFee : plan.generalFee);
+const equipment = kind === 'river' ? plan.gearRiver : kind === 'trail' || kind === 'reserve' ? plan.gearTrail : plan.gearTown;
+const routeFact = routeFacts[slug]?.[localeIndex];
+const overrides: Readonly<Record<string, Partial<Record<Lang, readonly string[]>>>> = routeStepOverrides;
+const walkSteps = overrides[slug]?.[lang] ?? Array.from(new Intl.Segmenter(lang, { granularity: 'sentence' }).segment(walk[localeIndex]), (part) => part.segment.trim());
 const managementNote = management[slug as keyof typeof management]?.[localeIndex];
 const labels = {
   es: ['Cómo visitar', 'Información local', 'Oficina de Turismo', 'Opiniones en Google Maps', 'Fuente y foto', 'Más lugares cerca de La Olla'],
@@ -43,17 +59,22 @@ const photoUrl = photo.startsWith('https://') ? photo : `https://www.lacumbrecit
         <p class="text-sm">{locality} · Córdoba · Argentina</p>
         <h1 class="font-display text-5xl md:text-7xl mt-4">{name}</h1>
         <p class="text-xl mt-4">{headings[localeIndex]}</p>
-        <a href={map} class="inline-block mt-5 underline">{copy.map} →</a>
+        <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a href="#hours" class="underline">{terms?.hours?.[localeIndex] ?? plan.hours}</a>
+          <a href="#visitor-reviews" class="underline">{plan.reviews}</a>
+          <a href={map} class="underline">{copy.map} →</a>
+        </div>
       </div>
     </section>
     <section class="bg-[color:var(--color-cream)] py-16">
       <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-start">
         <div>
-          <h2 class="font-display text-3xl">{lang === 'zh' ? copy.about + name : copy.about + ' ' + name}</h2>
+          <h2 class="font-display text-3xl">{plan.explore}</h2>
           <p class="mt-4 leading-relaxed">{background[localeIndex]}</p>
-          {detail.observation && <p class="mt-4 leading-relaxed">{detail.observation[localeIndex]}</p>}
+
           <div class="mt-6 rounded-2xl border border-current/15 p-5">
-            <h3 class="font-semibold">{copy.responsibility}</h3>
+            <h3 class="font-display text-2xl">{lang === 'zh' ? copy.about + name : copy.about + ' ' + name}</h3>
+            <p class="mt-3 font-semibold">{copy.responsibility}</p>
             {managementNote && <p class="mt-2 leading-relaxed">{managementNote}</p>}
             <p class="mt-2"><a href={destination.url} class="underline">{destination.authority}</a></p>
             <p class="mt-2 text-sm"><a href={tourismOffice} class="underline">{labels[2]} · {locality}</a> · <a href={source} class="underline">{copy.aboutLink}</a></p>
@@ -66,17 +87,50 @@ const photoUrl = photo.startsWith('https://') ? photo : `https://www.lacumbrecit
       </div>
     </section>
     <section class="max-w-3xl mx-auto px-6 py-16">
-      <h2 class="font-display text-3xl">{copy.facts}</h2>
-      <dl class="mt-4 rounded-2xl border border-current/15 p-5">
-        <dt class="font-semibold">{copy.region}</dt>
-        <dd class="mt-1">{locality} · Córdoba · Argentina</dd>
+      <h2 class="font-display text-3xl">{plan.advice}</h2>
+      <p class="mt-4 leading-relaxed">{detail.answer[localeIndex]}</p>
+      <h2 class="font-display text-3xl mt-10">{copy.facts}</h2>
+      <dl class="mt-4 divide-y divide-current/15 rounded-2xl border border-current/15 px-5">
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+          <dt class="font-semibold">{copy.region}</dt>
+          <dd>{locality} · Córdoba · Argentina</dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+          <dt class="font-semibold">{plan.kind}</dt>
+          <dd>{plan.types[typeIndex]}</dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+          <dt class="font-semibold">{plan.access}</dt>
+          <dd>{landmark}</dd>
+        </div>
+        {routeFact && <div class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
+          <dt class="font-semibold">{factLabel[lang]}</dt>
+          <dd>{routeFact}</dd>
+        </div>}
       </dl>
+      <h2 id="hours" class="font-display text-3xl mt-10 scroll-mt-24">{plan.hours}</h2>
+      <p class="mt-4 leading-relaxed">{access}</p>
+      <a href={terms?.source ?? tourismOffice} class="mt-2 inline-block underline">{terms ? copy.aboutLink : plan.current}</a>
+      <h2 class="font-display text-3xl mt-10">{plan.fees}</h2>
+      <p class="mt-4 leading-relaxed">{fee}</p>
+      <a href={locality === 'La Cumbrecita' ? 'https://www.lacumbrecita.gob.ar/docs/ordenanzas/2024/resolucion-comunal-n-859-24.pdf' : tourismOffice} class="mt-2 inline-block underline">{copy.aboutLink}</a>
       <h2 class="font-display text-3xl mt-10">{copy.transport}</h2>
       <p class="mt-4 leading-relaxed">{destination.transport[localeIndex]}</p>
+      {detail.observation && <>
+        <h2 class="font-display text-3xl mt-10">{plan.feature}</h2>
+        <p class="mt-4 leading-relaxed">{detail.observation[localeIndex]}</p>
+      </>}
       <h2 class="font-display text-3xl mt-10">{copy.route}</h2>
-      <p class="mt-4 leading-relaxed">{walk[localeIndex]}</p>
+      <ol class="mt-4 list-decimal space-y-2 pl-6 leading-relaxed">
+        {walkSteps.map((step) => <li>{step}</li>)}
+      </ol>
+      <h2 class="font-display text-3xl mt-10">{plan.notes}</h2>
+      <p class="mt-4 leading-relaxed">{equipment}</p>
       <h2 class="font-display text-3xl mt-10">{copy.photo}</h2>
       <p class="mt-4 leading-relaxed">{detail.photo[localeIndex]}</p>
+      <h2 class="font-display text-3xl mt-10">{plan.stay}</h2>
+      <p class="mt-4 leading-relaxed">{plan.stays[destinationIndex]}</p>
+      <a href={tourismOffice} class="mt-2 inline-block underline">{labels[2]} · {locality}</a>
       <h2 class="font-display text-3xl mt-10">{copy.faq}</h2>
       <div class="mt-4 space-y-3">
         <details class="rounded-xl border border-current/15 p-4">
@@ -85,17 +139,30 @@ const photoUrl = photo.startsWith('https://') ? photo : `https://www.lacumbrecit
         </details>
         <details class="rounded-xl border border-current/15 p-4">
           <summary class="cursor-pointer font-semibold">{copy.arrival}</summary>
-          <p class="mt-3 leading-relaxed">{destination.transport[localeIndex]}</p>
+          <p class="mt-3 leading-relaxed">{walkSteps[0]}</p>
         </details>
         <details class="rounded-xl border border-current/15 p-4">
           <summary class="cursor-pointer font-semibold">{copy.directions}</summary>
           <p class="mt-3 leading-relaxed">{copy.lookup}</p>
           <a href={map} class="mt-3 inline-block underline">{copy.map} →</a>
         </details>
+        <details class="rounded-xl border border-current/15 p-4">
+          <summary class="cursor-pointer font-semibold">{plan.costQuestion}</summary>
+          <p class="mt-3 leading-relaxed">{fee}</p>
+        </details>
+        <details class="rounded-xl border border-current/15 p-4">
+          <summary class="cursor-pointer font-semibold">{plan.equipment}</summary>
+          <p class="mt-3 leading-relaxed">{equipment}</p>
+        </details>
       </div>
-      <h2 class="font-display text-3xl mt-10">{labels[3]}</h2>
+      <h2 id="visitor-reviews" class="font-display text-3xl mt-10 scroll-mt-24">{labels[3]}</h2>
+      <p class="mt-4 leading-relaxed">{plan.reviewsText}</p>
       <a href={map} class="inline-block mt-4 underline">{name} · Google Maps →</a>
+      <h2 class="font-display text-3xl mt-10">{plan.directions}</h2>
+      <address class="mt-4 not-italic">{landmark}<br />{locality} · Córdoba · Argentina</address>
+      <a href={map} class="mt-3 inline-block underline">{copy.map} →</a>
       <h2 class="font-display text-3xl mt-10">{labels[5]}</h2>
+      <a href={`/${lang}/la-cumbrecita/#nearby`} class="mt-3 inline-block underline">{labels[5]} →</a>
       <ul class="mt-4 space-y-2">
         {nearbyAttractions.filter(([other]) => other !== slug).map(([other, otherName]) => <li><a href={`/${lang}/nearby/${other}/`} class="underline">{otherName}</a></li>)}
         <li><a href={`/${lang}/la-cumbrecita/`} class="underline">La Cumbrecita</a></li>

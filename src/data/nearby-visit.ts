@@ -66,6 +66,12 @@ export const visitDetails: Readonly<Record<string, VisitDetail>> = {
       "Visit the fountain first, then take the upper historic circuit towards the chapel.",
       "Visita prima la fontana, poi segui il tratto alto del circuito storico verso la cappella.",
       "先看泉台，再走历史环线的上段前往礼拜堂。"
+    ],
+    "observation": [
+      "La campana corona la estructura de madera; mirala junto al recorrido de piedra que comunica este rincón con la capilla.",
+      "The bell crowns the wooden structure. Look at it in context with the stone path towards the chapel.",
+      "La campana corona la struttura lignea. Osservala insieme al passaggio in pietra verso la cappella.",
+      "钟安在木构顶部。观察时也可留意旁边通往礼拜堂的石砌步行路线。"
     ]
   },
   "plaza-pioneros": {
@@ -111,6 +117,12 @@ export const visitDetails: Readonly<Record<string, VisitDetail>> = {
       "The climb from the Almbach footbridge is steep. If the woodland ascent is already too demanding, turn back before the open section.",
       "La salita dalla passerella sull’Almbach è ripida. Se il tratto nel bosco è già impegnativo, torna indietro prima della parte aperta.",
       "从阿尔姆巴赫溪木栈桥开始坡度较陡。若林中上坡已吃力，可在进入开阔地前折返。"
+    ],
+    "observation": [
+      "Durante el ascenso, compará el tramo cerrado bajo los árboles con la vista que se abre al dejar el bosque.",
+      "On the way up, compare the enclosed woodland with the view that opens as you leave the trees.",
+      "Salendo confronta il tratto chiuso del bosco con il panorama che si apre oltre gli alberi.",
+      "上坡时可对比林下封闭的视野与走出树林后的开阔山景。"
     ]
   },
   "camino-bosque": {
@@ -192,6 +204,12 @@ export const visitDetails: Readonly<Record<string, VisitDetail>> = {
       "Both branches reach the waterfall and cross the creek. Ask about crossing conditions at registration.",
       "Entrambi i rami arrivano alla cascata e attraversano il torrente. Chiedi dei guadi al punto di registrazione.",
       "高线和低线都到瀑布，也都需要过溪。进场登记时先询问涉水路段的情况。"
+    ],
+    "observation": [
+      "El bosque serrano y el arroyo forman parte de la visita desde el primer tramo. Las postas numeradas permiten seguir el avance hasta la bifurcación.",
+      "Native woodland and the creek are part of the walk from the start. The numbered trail markers let you track progress to the fork.",
+      "Bosco autoctono e torrente accompagnano già il primo tratto. Le tappe numerate indicano il progresso fino al bivio.",
+      "从起步段就能观察原生山林和溪流。沿编号路标行走，可以判断离岔路口还有多远。"
     ]
   },
   "bosque-bajo": {
@@ -222,6 +240,12 @@ export const visitDetails: Readonly<Record<string, VisitDetail>> = {
       "Bring water and sun protection on the open plain. Give grazing animals plenty of space.",
       "Porta acqua e protezione solare nella pianura aperta. Mantieni le distanze dal bestiame.",
       "开阔草地上带水并做好防晒，远远绕开牲畜。"
+    ],
+    "observation": [
+      "El pastizal abierto permite apreciar el contraste con los pinares plantados junto al pueblo.",
+      "The open grassland shows how different the planted pine woods around the village look.",
+      "La prateria aperta mette in evidenza il contrasto con le pinete piantate intorno al paese.",
+      "开阔草地与村周人工种植的松林形成鲜明对比。"
     ]
   },
   "rio-medio": {
@@ -288,6 +312,12 @@ export const visitDetails: Readonly<Record<string, VisitDetail>> = {
       "Make it an early stop on the historic circuit, then return to the main street towards the chapel.",
       "Fermati all’inizio del circuito storico, poi torna sulla via principale verso la cappella.",
       "把它安排在历史环线起点附近，看完回主街再往礼拜堂走。"
+    ],
+    "observation": [
+      "La posición del mirador, en un desvío cercano al puente, permite volver a la calle principal sin completar el circuito entero.",
+      "The viewpoint is off a spur near the bridge, so you can return to the main street without completing the full circuit.",
+      "Il belvedere si trova su una deviazione vicino al ponte, da cui si torna sulla via principale senza completare tutto il circuito.",
+      "观景台在桥边支路上，短程到访后可直接回主街，无需走完整条环线。"
     ]
   },
   "lago-de-los-patos": {
@@ -363,6 +393,12 @@ export const visitDetails: Readonly<Record<string, VisitDetail>> = {
       "If water covers the rocks, postpone the stop and consult the map of riverbank sectors.",
       "Se l’acqua copre le rocce, rimanda la sosta e consulta la mappa dei settori lungo la riva.",
       "水位盖过岩石时改日再来，并用沿岸分区地图了解各处位置。"
+    ],
+    "observation": [
+      "Observá los cambios de tamaño y forma entre los morteros. La concavidad es parte de la roca, por eso conviene verla con luz rasante.",
+      "Compare the size and shape of the mortars. The hollows are part of the bedrock and are easiest to see in low-angle light.",
+      "Confronta dimensioni e forme dei mortai. Le cavità fanno parte della roccia e si vedono meglio con luce radente.",
+      "比较不同石臼的大小和形状。凹槽直接凿在岩石上，侧光下更容易看清。"
     ]
   },
   "pulperia-don-segundo-sombra": {
@@ -378,6 +414,12 @@ export const visitDetails: Readonly<Record<string, VisitDetail>> = {
       "If the shop is open, ask staff before taking indoor photos.",
       "Se la bottega è aperta, chiedi al personale prima di fotografare l’interno.",
       "商铺营业时，拍摄室内之前先征得店家同意。"
+    ],
+    "observation": [
+      "La combinación de tienda y bar ayuda a entender para qué servía una pulpería en el pueblo: comprar provisiones y encontrarse con los vecinos.",
+      "The combination of a store and bar shows what a pulpería did in village life: it was where people bought supplies and met their neighbours.",
+      "L’abbinamento tra bottega e bar spiega il ruolo della pulpería: rifornirsi e incontrare i vicini.",
+      "杂货铺和酒吧合在同一处，体现了传统乡村商铺的两项功能：买日用物资，也在这里和邻居碰面。"
     ]
   },
   "cerro-de-la-virgen": {
