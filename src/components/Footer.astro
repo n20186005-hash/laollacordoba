@@ -1,28 +1,28 @@
 ---
 import type { Lang } from '../i18n/utils';
 import { footer, partners, t } from '../i18n/translations';
-interface Props { lang: Lang; }
-const { lang } = Astro.props;
+interface Props { lang: Lang; destination?: { name: string; map: string }; }
+const { lang, destination } = Astro.props;
 const _ = (s: any) => t(s, lang);
 ---
 <footer class="bg-[color:var(--color-ink)] text-[color:var(--color-cream)]">
   <div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-12 gap-10">
     <div class="md:col-span-6">
-      <h2 class="font-display text-4xl md:text-5xl leading-tight" set:html={_(footer.cta)} />
-      <p class="mt-6 text-white/70 max-w-md">{_(footer.address)}</p>
+      {destination ? <h2 class="font-display text-4xl md:text-5xl leading-tight">{destination.name}</h2> : <h2 class="font-display text-4xl md:text-5xl leading-tight" set:html={_(footer.cta)} />}
+      {!destination && <p class="mt-6 text-white/70 max-w-md">{_(footer.address)}</p>}
     </div>
     <div class="md:col-span-3">
       <div class="text-xs uppercase tracking-widest text-[color:var(--color-sun)] mb-4">{_(footer.locationLabel)}</div>
       <div class="space-y-1 text-white/80">
-        <div>Plus Code · 465F+6G</div><div>La Cumbrecita</div><div>Córdoba · Argentina</div>
-        <div class="mt-4"><a href="https://maps.app.goo.gl/hmnqBTLmqFXgpDCh6" target="_blank" rel="noopener" class="link-underline text-[color:var(--color-sun)]">Google Maps →</a></div>
+        {!destination && <div>Plus Code · 465F+6G</div>}<div>{destination?.name ?? 'La Cumbrecita'}</div><div>Córdoba · Argentina</div>
+        <div class="mt-4"><a href={destination?.map ?? "https://maps.app.goo.gl/hmnqBTLmqFXgpDCh6"} target="_blank" rel="noopener" class="link-underline text-[color:var(--color-sun)]">Google Maps →</a></div>
       </div>
     </div>
-    <div class="md:col-span-3">
+    {!destination && <div class="md:col-span-3">
       <div class="text-xs uppercase tracking-widest text-[color:var(--color-sun)] mb-4">{_(footer.ratingLabel)}</div>
       <div class="num-display text-5xl">4.7</div>
       <div class="text-white/60 text-sm">19,312</div>
-    </div>
+    </div>}
   </div>
   <!-- Disclaimer + Legal Links -->
   <div class="max-w-7xl mx-auto px-6 pb-10">
