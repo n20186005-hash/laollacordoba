@@ -1,7 +1,7 @@
 ---
 import '../../../src/styles/global.css';
 import { LANGUAGES, type Lang } from '../../i18n/utils';
-import { cumbrecita, footer, t } from '../../i18n/translations';
+import { cumbrecita, t } from '../../i18n/translations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
@@ -12,7 +12,14 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const _ = (s: any) => t(s, lang);
-const gmapsUrl = 'https://maps.app.goo.gl/hmnqBTLmqFXgpDCh6';
+const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=La%20Cumbrecita%2C%20C%C3%B3rdoba%2C%20Argentina';
+const nearby = [["capilla","La Capilla"],["cascada","La Cascada"],["bosque-abedules","Bosquecito de Abedules"],["fuente","La Fuente"],["plaza-pioneros","Plaza de los Pioneros"],["puente-ingreso","Puente de Ingreso"]];
+const details = {
+  es: ['Lugares cerca de La Olla', 'Información y atención al visitante', 'Oficina de Turismo de La Cumbrecita', 'Consultar opiniones en Google Maps', 'La Cumbrecita, Valle de Calamuchita, Córdoba, Argentina. Para comenzar el paseo, buscá el puente de ingreso al pueblo peatonal.'],
+  en: ['Places near La Olla', 'Visitor information', 'La Cumbrecita Tourism Office', 'Read reviews on Google Maps', 'La Cumbrecita, Calamuchita Valley, Córdoba, Argentina. Start your walk at the bridge into the pedestrian village.'],
+  it: ['Luoghi vicino a La Olla', 'Informazioni per i visitatori', 'Ufficio del turismo di La Cumbrecita', 'Leggi le recensioni su Google Maps', 'La Cumbrecita, Valle di Calamuchita, Córdoba, Argentina. Inizia la passeggiata dal ponte d’ingresso al paese pedonale.'],
+  zh: ['La Olla 周边景点', '游客咨询', 'La Cumbrecita 旅游办公室', '在 Google 地图查看评价', 'La Cumbrecita 位于阿根廷科尔多瓦省卡拉穆奇塔山谷，从步行村入口的木桥开始游览。'],
+}[lang];
 const laOllaUrl = `/${lang}/`;
 
 // JSON-LD: a tourist-attraction entry for the village + an FAQPage.
@@ -28,7 +35,7 @@ const attraction = JSON.stringify({
     addressRegion: 'Córdoba',
     addressCountry: 'AR',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: -32.12, longitude: -64.77 },
+  hasMap: gmapsUrl,
   isAccessibleForFree: true,
   touristType: ['Families', 'Hikers', 'Nature'],
 });
@@ -69,6 +76,7 @@ const sectionIds = ['que-hacer', 'llegar', 'estacionar', 'mapa', 'clima', 'itine
       <div class="text-xs uppercase tracking-[0.25em] text-[color:var(--color-sun)]">{_(cumbrecita.hero.title)}</div>
       <h2 class="font-display text-4xl md:text-5xl mt-4 text-[color:var(--color-ink)]">{_(cumbrecita.intro.heading)}</h2>
       <p class="mt-6 text-[color:var(--color-moss)] leading-relaxed text-lg">{_(cumbrecita.intro.body)}</p>
+      <p class="mt-5">{details[1]} · <a href="https://www.lacumbrecita.gob.ar/" class="underline">{details[2]}</a></p>
     </div>
   </section>
 
@@ -94,6 +102,16 @@ const sectionIds = ['que-hacer', 'llegar', 'estacionar', 'mapa', 'clima', 'itine
     </div>
   </section>
 
+  <section id="nearby" class="bg-[color:var(--color-cream)] py-20">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="font-display text-4xl">{details[0]}</h2>
+      <ul class="mt-8 grid md:grid-cols-2 gap-4">
+        {nearby.map(([slug, name]) => <li><a class="underline" href={`/${lang}/nearby/${slug}/`}>{name}</a></li>)}
+      </ul>
+      <a href={gmapsUrl} class="mt-8 inline-block underline">{details[3]} →</a>
+    </div>
+  </section>
+
   <!-- Cómo llegar -->
   <section id={sectionIds[1]} class="bg-[color:var(--color-cream)] py-20 md:py-28">
     <div class="max-w-3xl mx-auto px-6">
@@ -115,7 +133,7 @@ const sectionIds = ['que-hacer', 'llegar', 'estacionar', 'mapa', 'clima', 'itine
     <div class="max-w-5xl mx-auto px-6">
       <div class="text-xs uppercase tracking-[0.25em] text-[color:var(--color-sun)] mb-4">{_(cumbrecita.map.heading)}</div>
       <h2 class="font-display text-4xl md:text-5xl text-[color:var(--color-ink)]">{_(cumbrecita.hero.title)}</h2>
-      <p class="mt-4 text-[color:var(--color-moss)] leading-relaxed text-lg max-w-3xl">{_(cumbrecita.map.body)}</p>
+      <p class="mt-4 text-[color:var(--color-moss)] leading-relaxed text-lg max-w-3xl">{details[4]}</p>
       <a href={gmapsUrl} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 bg-[color:var(--color-emerald)] hover:opacity-90 text-white rounded-full px-5 py-3 text-sm font-medium transition-opacity">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
         Google Maps →
@@ -174,6 +192,6 @@ const sectionIds = ['que-hacer', 'llegar', 'estacionar', 'mapa', 'clima', 'itine
     </div>
   </section>
 
-  <Footer lang={lang} />
+  <Footer lang={lang} destination={{ name: 'La Cumbrecita', map: gmapsUrl }} />
   <Fragment set:html={'<script type="application/ld+json">' + attraction + '</script><script type="application/ld+json">' + faqData + '</script>'} />
 </BaseLayout>
