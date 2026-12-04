@@ -4,6 +4,7 @@ import { LANGUAGES, LANG_LABELS } from '../i18n/utils';
 import { nav, viewMode, t } from '../i18n/translations';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
+const languagePath = Astro.url.pathname.replace(/^\/[^/]+/, '');
 const _ = (s: any) => t(s, lang);
 ---
 <header class="fixed top-0 inset-x-0 z-50 backdrop-blur bg-[rgba(247,243,234,.75)] border-b border-black/5">
@@ -26,7 +27,7 @@ const _ = (s: any) => t(s, lang);
         <button type="button" class="mode-btn px-2.5 py-1 rounded-full" data-mode="science">{_(viewMode.science)}</button>
       </div>
       <div class="flex items-center gap-1 text-xs bg-white/60 border border-black/10 rounded-full p-1">
-        {LANGUAGES.map((l) => <a href={`/${l}/`} class={`lang-btn px-2.5 py-1 rounded-full ${l === lang ? 'active' : ''}`}>{LANG_LABELS[l]}</a>)}
+        {LANGUAGES.map((l) => <a href={`/${l}${languagePath || '/'}`} class={`lang-btn px-2.5 py-1 rounded-full ${l === lang ? 'active' : ''}`}>{LANG_LABELS[l]}</a>)}
       </div>
     </div>
   </div>
